@@ -89,6 +89,7 @@ def list_ssh_certs(
         cert_row = {}
         cert_row["Serial"] = cert["serial"]
         cert_row["Type"] = cert["type"]
+        cert_row["Key type"] = cert["public_key_type"]
         cert_row["Key ID"] = cert["key_id"]
         principals_count = len(cert["principals"])
         if principals_count > 2:
@@ -203,6 +204,7 @@ def list_x509_certs(
     for cert in cert_list:
         cert_row = {}
         cert_row["Serial"] = cert["serial"]
+        cert_row["Algorithm"] = cert["pub_alg"]
         cert_row["Subject/Subject Alt Names (SAN)"] = "\n".join(
             [
                 f"{x:.33}"
@@ -296,7 +298,7 @@ def get_x509_cert(serial, show_cert=False, show_pubkey=False):
     fingerprints.append(f"SHA-1:   {cert['sha1']}")
     fingerprints.append(f"SHA-256: {cert['sha256']}")
     cert_tbl.append(["Fingerprints", "\n".join(fingerprints)])
-    cert_tbl.append(["Public key algorithm", cert["pub_alg"]])
+    cert_tbl.append(["Key algorithm", cert["pub_alg"]])
     cert_tbl.append(["Signature algorithm", cert["sig_alg"]])
     cert_tbl.append(["Status", cert["status"]])
 
