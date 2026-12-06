@@ -3,7 +3,7 @@ name = "step-ca-inspector-client"
 version = "0.0.5"
 description = "Step CA Inspector Client"
 #readme = "README.md"
-dependencies = ["requests>=2.20.0,<3.0", "PyYAML", "tabulate"]
+dependencies = ["requests>=2.20.0,<3.0", "PyYAML", "tabulate", "pip-system-certs"]
 authors = [
   {name = "Benjamin Collet", email = "benjamin@collet.eu"},
 ]
